@@ -1,0 +1,25 @@
+@baseUrl = http://127.0.0.1:8000
+@token = PEGA_AQUI_EL_TOKEN_DEVUELTO_POR_LOGIN
+
+### 1. Login - usuario administrador
+POST {{baseUrl}}/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "Admin123*"
+}
+
+### 2. Multiplicar matrices (requiere token)
+POST {{baseUrl}}/multiplica
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "matrix_a": [[1, 2, 3], [4, 5, 6]],
+  "matrix_b": [[7, 8], [9, 10], [11, 12]]
+}
+
+### 3. Consultar usuario autenticado (requiere token)
+GET {{baseUrl}}/credenciales
+Authorization: Bearer {{token}}
